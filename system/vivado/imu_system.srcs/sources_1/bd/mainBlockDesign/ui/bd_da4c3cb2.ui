@@ -1,0 +1,45 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.679096",
+   "Default View_TopLeft":"-243,0",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:24.0 TLS
+#  -string -flagsOSRD
+preplace port DDR -pg 1 -lvl 4 -x 1030 -y 210 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 4 -x 1030 -y 240 -defaultsOSRD
+preplace port port-id_CS -pg 1 -lvl 4 -x 1030 -y 550 -defaultsOSRD
+preplace port port-id_MISO -pg 1 -lvl 0 -x 0 -y 750 -defaultsOSRD
+preplace port port-id_MOSI -pg 1 -lvl 4 -x 1030 -y 580 -defaultsOSRD
+preplace port port-id_SCLK -pg 1 -lvl 4 -x 1030 -y 610 -defaultsOSRD
+preplace inst CPU -pg 1 -lvl 2 -x 570 -y 290 -defaultsOSRD
+preplace inst blk_mem_gen_0 -pg 1 -lvl 3 -x 890 -y 750 -defaultsOSRD
+preplace inst FPGA -pg 1 -lvl 2 -x 570 -y 740 -defaultsOSRD
+preplace inst cnn_top_0 -pg 1 -lvl 1 -x 220 -y 80 -defaultsOSRD
+preplace inst snn_top_0 -pg 1 -lvl 1 -x 220 -y 670 -defaultsOSRD
+preplace inst filt_top_0 -pg 1 -lvl 1 -x 220 -y 500 -defaultsOSRD
+preplace netloc CPU_FCLK_CLK0 1 0 3 20 590 410 590 760
+preplace netloc CPU_peripheral_aresetn 1 0 3 30 580 420 420 720
+preplace netloc FPGA_CS 1 2 2 720J 550 NJ
+preplace netloc FPGA_MOSI 1 2 2 730J 580 NJ
+preplace netloc FPGA_SCLK 1 2 2 740J 610 NJ
+preplace netloc FPGA_bram_addr 1 2 1 750 710n
+preplace netloc FPGA_bram_din 1 2 1 N 750
+preplace netloc FPGA_bram_en 1 2 1 750 770n
+preplace netloc FPGA_bram_rst 1 2 1 730 790n
+preplace netloc FPGA_bram_we 1 2 1 720 810n
+preplace netloc MISO_1 1 0 2 NJ 750 NJ
+preplace netloc blk_mem_gen_0_doutb 1 1 2 420 860 770J
+preplace netloc CPU_BRAM_PORTA 1 2 1 770 260n
+preplace netloc CPU_DDR 1 2 2 770J 210 NJ
+preplace netloc CPU_FIXED_IO 1 2 2 NJ 240 NJ
+preplace netloc CPU_M01_AXI 1 0 3 50 160 NJ 160 720
+preplace netloc CPU_M03_AXI 1 0 3 40 410 NJ 410 740
+preplace netloc cnn_top_0_m_axi_gmem 1 1 1 390 70n
+preplace netloc snn_top_0_m_axi_gmem 1 1 1 400 290n
+preplace netloc filt_top_0_m_axi_gmem 1 1 1 410 310n
+preplace netloc CPU_M04_AXI 1 0 3 50 420 390J 430 730
+levelinfo -pg 1 0 220 570 890 1030
+pagesize -pg 1 -db -bbox -sgen -90 0 1140 890
+"
+}
+0

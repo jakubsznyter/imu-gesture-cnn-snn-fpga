@@ -1,0 +1,10 @@
+DFX switching, measured on the board (14.12.2026)
+
+                                   CNN -> SNN    SNN -> CNN
+partial bitstream via PCAP [us]        20 212        20 212
+total switch [us]                      20 225        20 224
+downtime until first result [us]       21 057        29 053
+lost IMU samples                            3             3
+replay after the switch          120/120 bit-exact  120/120 bit-exact
+
+Partial bitstream: 2 506 543 B (.bit) for both networks.

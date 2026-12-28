@@ -1,0 +1,64 @@
+live_eval 2026-12-14 18:16:28  reps/class 10  seed 3  wait 15.0 s (IDLE 8.0 s)
+
+GESTURE PROMPTS: 50 evaluated, 0 redone (operator error, kept in results.csv with status=redo, not evaluated)
+  CNN: accuracy 47/50 = 0.940   (on triggered prompts only: 46/49)
+      CIRCLE    recall 9/10   precision 1.00 (of 9 predicted)
+      SQUARE    recall 10/10   precision 0.77 (of 13 predicted)
+      TRIANGLE  recall 9/10   precision 1.00 (of 9 predicted)
+      STROKE    recall 10/10   precision 1.00 (of 10 predicted)
+      IDLE      recall 9/10   precision 1.00 (of 8 predicted)
+  SNN: accuracy 43/50 = 0.860   (on triggered prompts only: 42/49)
+      CIRCLE    recall 10/10   precision 1.00 (of 10 predicted)
+      SQUARE    recall 10/10   precision 0.62 (of 16 predicted)
+      TRIANGLE  recall 4/10   precision 1.00 (of 4 predicted)
+      STROKE    recall 10/10   precision 0.91 (of 11 predicted)
+      IDLE      recall 9/10   precision 1.00 (of 8 predicted)
+  both correct 40/50, CNN == SNN 40/50
+  gesture prompts without trigger: 0, incomplete results: 0
+  late results (trigger outside an armed prompt, see late.csv, not evaluated): 8
+  (IDLE precision counts only triggered IDLE predictions; IDLE recall counts NONE as correct)
+
+CNN: rows = truth, columns = prediction
+            CIRCLE  SQUARE  TRIANG  STROKE    IDLE    NONE
+CIRCLE           9       1       0       0       0       0
+SQUARE           0      10       0       0       0       0
+TRIANGLE         0       1       9       0       0       0
+STROKE           0       0       0      10       0       0
+IDLE             0       1       0       0       8       1
+
+SNN: rows = truth, columns = prediction
+            CIRCLE  SQUARE  TRIANG  STROKE    IDLE    NONE
+CIRCLE          10       0       0       0       0       0
+SQUARE           0      10       0       0       0       0
+TRIANGLE         0       6       4       0       0       0
+STROKE           0       0       0      10       0       0
+IDLE             0       0       0       1       8       1
+
+TIMING on the board [us] (per gesture = 3 windows)
+  filter_us      mean       107  sd    1.0  min       106  max       114  (n=57)
+  normalize_us   mean       474  sd    1.0  min       472  max       480  (n=57)
+  windows_us     mean       320  sd    0.4  min       320  max       321  (n=57)
+  cnn_us         mean     26375  sd    0.0  min     26375  max     26375  (n=57)
+  snn_us         mean      2376  sd    0.4  min      2376  max      2377  (n=57)
+  total_us       mean     29688  sd    2.1  min     29686  max     29703  (n=57)
+  trigger -> result on the PC [s]: mean 3.333, min 3.106, max 6.222 (n=49; includes UART + USB)
+  (the result comes 3.1 s after the trigger: the fragment must be complete; compute = total_us)
+
+PL FILTER CHECK on the board (every classified fragment: PL output == ARM output, bit for bit)
+  FIR identical 57/57   IIR identical 57/57
+  PL FIR total   mean       107  sd    1.0  min       106  max       114  (n=57)
+  PL FIR core    mean        69  sd    0.0  min        69  max        69  (n=57)
+  ARM FIR        mean      5329  sd    0.3  min      5329  max      5331  (n=57)
+  PL IIR total   mean       196  sd    0.0  min       196  max       196  (n=57)
+  PL IIR core    mean       179  sd    0.3  min       178  max       179  (n=57)
+  ARM IIR        mean      1381  sd    0.1  min      1381  max      1382  (n=57)
+  (total = cache flush/invalidate + start + wait; core = start -> done of filt_top)
+
+IDLE TEST (no gestures)
+  not run
+
+BOARD COUNTERS ('s' key)
+  start: (371, 0, 0, 0)   end: (36690, 0, 1095, 0)   (samples, timeouts, missed slots, gaps inside fragments)
+  during the test: 36319 samples, 0 timeouts, 1095 missed slots, ~57 classifications
+  gaps inside gesture fragments (missed slots + timeouts while collecting): 0  -> no sample of any classified fragment was dropped
+  (missed slots outside fragments = classification + UART printing (traces!) in REST state)

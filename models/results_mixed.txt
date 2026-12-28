@@ -1,0 +1,14 @@
+
+Filter comparison [mixed] | test: 40 recordings, window 338 samples (3.25 s), 3 seeds, mean ± std
++-----------------------------+-----------------+-------------------------+---------------------+
+|                             | raw             | FIR                     | IIR                 |
++-----------------------------+-----------------+-------------------------+---------------------+
+| CNN: test (recordings)      | 0.925 ± 0.025   | 0.950 ± 0.025           | 0.950 ± 0.025       |
+| SNN: test (theta=0.15)      | 0.933 ± 0.029   | 0.917 ± 0.058           | 0.900 ± 0.025       |
+| SNN: input spikes / window  | 863             | 626 (-27%)              | 699 (-19%)          |
+| SNN: hidden spikes / window | 3067            | 2910 (-5%)              | 2573 (-16%)         |
+| filter delay at 0 Hz        | 0 ms            | 144 ms                  | 79 ms               |
+| phase                       | -               | linear                  | non-linear          |
+| stability                   | -               | always (no feedback)    | max |pole| = 0.895  |
+| multiplications/sample/axis | 0               | 16 (31 taps, symmetry)  | 20 (4 biquads)      |
++-----------------------------+-----------------+-------------------------+---------------------+

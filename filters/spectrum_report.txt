@@ -1,0 +1,24 @@
+Spectrum analysis on TRAIN+VAL only (160 recordings, 128 gestures), fs = 104.0 Hz, deployed fc = 10.0 Hz
+
+Gesture band (AC power, mean removed per recording) vs rest (pre-trigger, board held still):
+  ch   f50%   f95%   f99%   P(0.5-5 Hz)  peak 5-15 Hz   SNR<2 above 12 Hz from   SNR at 30 Hz
+  ax    1.6   11.4   17.1      85.1 %      10.6 Hz        nan Hz       3.4
+  ay    1.6    3.2    8.1      98.2 %       5.7 Hz       40.6 Hz       4.0
+  az    1.6   12.2   21.1      64.2 %       9.8 Hz       13.0 Hz       1.6
+  gx    0.8    8.9   12.2      88.1 %       8.9 Hz       13.0 Hz       1.9
+  gy    0.8    9.8   12.2      86.3 %       8.1 Hz        nan Hz       2.4
+  gz    1.6    9.8   13.0      84.9 %       8.1 Hz       13.8 Hz       2.4
+  (SNR = gesture PSD / rest PSD; 'SNR<2 from' = first frequency above 12 Hz (above the 8-11 Hz hump)
+   where the gestures carry less than 2x (3 dB) the power of the board held still; nan = never.
+   The rest segments are short (36 samples, 2.9 Hz resolution): below ~10 Hz their PSD contains
+   leakage of the slow hand drift, so the SNR is only meaningful above the hump.)
+
+Filter evaluation (deployed fixed-point filters, train+val):
+  noise band = 15..52 Hz on the rest segments, signal band = 0.5..5.0 Hz (main gesture motion)
+  filter  noise atten. [dB] (acc / gyro)   signal kept [%] (acc / gyro)   residual in signal band [%]   delay [ms]
+  FIR      -34.1 /  -31.3                   99.8 /  99.8                     0.0                      144
+  IIR      -22.0 /  -20.2                   99.9 /  99.8                     0.5                       48
+  IIR8     -32.2 /  -29.8                   99.9 /  99.7                     0.4                       87
+  (medians over recordings; noise attenuation = 10 log10(P_filtered / P_raw) of the rest part;
+   residual = power of (filtered - delay-aligned raw) in the signal band / raw signal power;
+   delay = cross-correlation lag on the gyro channels, theory: FIR 144 ms, IIR 4th order ~41 ms at 2 Hz)

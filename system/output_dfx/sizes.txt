@@ -1,0 +1,3 @@
+cnn partial: 2506543 B (.bit), 2506316 B (.bin)  <- mainBlockDesign_i_nn_rp_nn_cnn_inst_0_partial.bit
+snn partial: 2506543 B (.bit), 2506316 B (.bin)  <- mainBlockDesign_i_nn_rp_nn_snn_inst_0_partial.bit
+full (static + CNN): 4045778 B

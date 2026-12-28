@@ -1,0 +1,422 @@
+
+
+================================================================
+== Vitis HLS Report for 'cnn_top'
+================================================================
+* Date:           Sat Dec 12 20:48:51 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        cnn_top
+* Solution:       hls
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.300 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+--------+--------+---------+
+    |  Latency (cycles) |  Latency (absolute) |     Interval    | Pipeline|
+    |   min   |   max   |    min   |    max   |   min  |   max  |   Type  |
+    +---------+---------+----------+----------+--------+--------+---------+
+    |   879194|   879194|  8.792 ms|  8.792 ms|  879195|  879195|       no|
+    +---------+---------+----------+----------+--------+--------+---------+
+
+    + Detail: 
+        * Instance: 
+        +-----------------------------------------------------------------------------+------------------------------------------------------------------+---------+---------+-----------+-----------+-----+-----+-------------------+
+        |                                                                             |                                                                  |  Latency (cycles) |   Latency (absolute)  |  Interval |      Pipeline     |
+        |                                   Instance                                  |                              Module                              |   min   |   max   |    min    |    max    | min | max |        Type       |
+        +-----------------------------------------------------------------------------+------------------------------------------------------------------+---------+---------+-----------+-----------+-----+-----+-------------------+
+        |grp_cnn_top_Pipeline_VITIS_LOOP_38_1_VITIS_LOOP_39_2_fu_577                  |cnn_top_Pipeline_VITIS_LOOP_38_1_VITIS_LOOP_39_2                  |     2043|     2043|  20.430 us|  20.430 us|    0|    0|  loop pipeline stp|
+        |grp_cnn_top_Pipeline_VITIS_LOOP_7_1_VITIS_LOOP_8_2_fu_644                    |cnn_top_Pipeline_VITIS_LOOP_7_1_VITIS_LOOP_8_2                    |     5444|     5444|  54.440 us|  54.440 us|    0|    0|  loop pipeline stp|
+        |grp_cnn_top_Pipeline_VITIS_LOOP_22_1_VITIS_LOOP_23_2_fu_774                  |cnn_top_Pipeline_VITIS_LOOP_22_1_VITIS_LOOP_23_2                  |     2711|     2711|  27.110 us|  27.110 us|    0|    0|  loop pipeline stp|
+        |grp_cnn_top_Pipeline_VITIS_LOOP_22_1_VITIS_LOOP_23_21_fu_784                 |cnn_top_Pipeline_VITIS_LOOP_22_1_VITIS_LOOP_23_21                 |     2695|     2695|  26.950 us|  26.950 us|    0|    0|  loop pipeline stp|
+        |grp_cnn_top_Pipeline_VITIS_LOOP_8_2_VITIS_LOOP_10_3_VITIS_LOOP_11_4_fu_794   |cnn_top_Pipeline_VITIS_LOOP_8_2_VITIS_LOOP_10_3_VITIS_LOOP_11_4   |    13530|    13530|   0.135 ms|   0.135 ms|    0|    0|  loop pipeline stp|
+        |grp_cnn_top_Pipeline_VITIS_LOOP_51_3_VITIS_LOOP_53_4_fu_809                  |cnn_top_Pipeline_VITIS_LOOP_51_3_VITIS_LOOP_53_4                  |     2699|     2699|  26.990 us|  26.990 us|    0|    0|  loop pipeline stp|
+        |grp_cnn_top_Pipeline_VITIS_LOOP_8_2_VITIS_LOOP_10_3_VITIS_LOOP_11_42_fu_847  |cnn_top_Pipeline_VITIS_LOOP_8_2_VITIS_LOOP_10_3_VITIS_LOOP_11_42  |    13450|    13450|   0.135 ms|   0.135 ms|    0|    0|  loop pipeline stp|
+        |grp_cnn_top_Pipeline_VITIS_LOOP_59_5_fu_860                                  |cnn_top_Pipeline_VITIS_LOOP_59_5                                  |       14|       14|   0.140 us|   0.140 us|    0|    0|  loop pipeline stp|
+        |grp_cnn_top_Pipeline_VITIS_LOOP_67_7_fu_963                                  |cnn_top_Pipeline_VITIS_LOOP_67_7                                  |        8|        8|  80.000 ns|  80.000 ns|    0|    0|  loop pipeline stp|
+        +-----------------------------------------------------------------------------+------------------------------------------------------------------+---------+---------+-----------+-----------+-----+-----+-------------------+
+
+        * Loop: 
+        +------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                  |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |     Loop Name    |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_7_1  |   433056|   433056|     13533|          -|          -|    32|        no|
+        |- VITIS_LOOP_7_1  |   430496|   430496|     13453|          -|          -|    32|        no|
+        +------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|     84|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |       14|  107|   14611|  13007|    -|
+|Memory           |       58|    -|      45|     17|    0|
+|Multiplexer      |        -|    -|       0|   1732|    -|
+|Register         |        -|    -|     231|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |       72|  107|   14887|  14840|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |       25|   48|      13|     27|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +-----------------------------------------------------------------------------+------------------------------------------------------------------+---------+----+------+------+-----+
+    |                                   Instance                                  |                              Module                              | BRAM_18K| DSP|  FF  |  LUT | URAM|
+    +-----------------------------------------------------------------------------+------------------------------------------------------------------+---------+----+------+------+-----+
+    |grp_cnn_top_Pipeline_VITIS_LOOP_22_1_VITIS_LOOP_23_2_fu_774                  |cnn_top_Pipeline_VITIS_LOOP_22_1_VITIS_LOOP_23_2                  |        0|   1|   109|   212|    0|
+    |grp_cnn_top_Pipeline_VITIS_LOOP_22_1_VITIS_LOOP_23_21_fu_784                 |cnn_top_Pipeline_VITIS_LOOP_22_1_VITIS_LOOP_23_21                 |        0|   2|   107|   210|    0|
+    |grp_cnn_top_Pipeline_VITIS_LOOP_38_1_VITIS_LOOP_39_2_fu_577                  |cnn_top_Pipeline_VITIS_LOOP_38_1_VITIS_LOOP_39_2                  |        0|   1|   457|   373|    0|
+    |grp_cnn_top_Pipeline_VITIS_LOOP_51_3_VITIS_LOOP_53_4_fu_809                  |cnn_top_Pipeline_VITIS_LOOP_51_3_VITIS_LOOP_53_4                  |        0|   1|  1637|  1683|    0|
+    |grp_cnn_top_Pipeline_VITIS_LOOP_59_5_fu_860                                  |cnn_top_Pipeline_VITIS_LOOP_59_5                                  |        0|  32|  2707|  1045|    0|
+    |grp_cnn_top_Pipeline_VITIS_LOOP_67_7_fu_963                                  |cnn_top_Pipeline_VITIS_LOOP_67_7                                  |        0|   0|    63|   149|    0|
+    |grp_cnn_top_Pipeline_VITIS_LOOP_7_1_VITIS_LOOP_8_2_fu_644                    |cnn_top_Pipeline_VITIS_LOOP_7_1_VITIS_LOOP_8_2                    |        0|  66|  7213|  6670|    0|
+    |grp_cnn_top_Pipeline_VITIS_LOOP_8_2_VITIS_LOOP_10_3_VITIS_LOOP_11_4_fu_794   |cnn_top_Pipeline_VITIS_LOOP_8_2_VITIS_LOOP_10_3_VITIS_LOOP_11_4   |        4|   2|   716|   848|    0|
+    |grp_cnn_top_Pipeline_VITIS_LOOP_8_2_VITIS_LOOP_10_3_VITIS_LOOP_11_42_fu_847  |cnn_top_Pipeline_VITIS_LOOP_8_2_VITIS_LOOP_10_3_VITIS_LOOP_11_42  |        8|   2|   656|   821|    0|
+    |control_s_axi_U                                                              |control_s_axi                                                     |        0|   0|   250|   242|    0|
+    |gmem_m_axi_U                                                                 |gmem_m_axi                                                        |        2|   0|   696|   754|    0|
+    +-----------------------------------------------------------------------------+------------------------------------------------------------------+---------+----+------+------+-----+
+    |Total                                                                        |                                                                  |       14| 107| 14611| 13007|    0|
+    +-----------------------------------------------------------------------------+------------------------------------------------------------------+---------+----+------+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    +-----------------------------------------------------------------------------------+----------------------------------------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |                                       Memory                                      |                                      Module                                      | BRAM_18K| FF | LUT| URAM| Words| Bits| Banks| W*Bits*Banks|
+    +-----------------------------------------------------------------------------------+----------------------------------------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |C2_B_U                                                                             |C2_B_ROM_AUTO_1R                                                                  |        0|  15|   8|    0|    32|   15|     1|          480|
+    |C3_B_U                                                                             |C3_B_ROM_AUTO_1R                                                                  |        0|  14|   7|    0|    32|   14|     1|          448|
+    |a3_U                                                                               |a3_RAM_AUTO_1R1W                                                                  |        4|   0|   0|    0|  2688|   16|     1|        43008|
+    |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a1_U                                     |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a1_RAM_AUTO_1R1W                        |        4|   0|   0|    0|  2704|   16|     1|        43264|
+    |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a1_1_U                                   |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a1_RAM_AUTO_1R1W                        |        4|   0|   0|    0|  2704|   16|     1|        43264|
+    |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a2_U                                     |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a2_RAM_AUTO_1R1W                        |        4|   0|   0|    0|  2720|   16|     1|        43520|
+    |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a2_2_U                                   |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a2_RAM_AUTO_1R1W                        |        4|   0|   0|    0|  2720|   16|     1|        43520|
+    |out_U                                                                              |out_RAM_AUTO_1R1W                                                                 |        0|  16|   2|    0|     5|   16|     1|           80|
+    |p1_U                                                                               |p1_RAM_AUTO_1R1W                                                                  |        4|   0|   0|    0|  2704|   15|     1|        40560|
+    |p2_U                                                                               |p2_RAM_AUTO_1R1W                                                                  |        4|   0|   0|    0|  2688|   15|     1|        40320|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_0_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_1_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_2_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_3_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_4_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_0_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_1_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_2_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_3_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_4_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_0_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_1_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_2_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_3_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_4_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_0_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_1_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_2_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_3_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_4_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_0_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_1_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_2_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_3_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_4_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_0_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_1_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_2_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_3_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_4_U  |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0dEe  |        1|   0|   0|    0|    68|   16|     1|         1088|
+    +-----------------------------------------------------------------------------------+----------------------------------------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |Total                                                                              |                                                                                  |       58|  45|  17|    0| 21037|  635|    40|       331104|
+    +-----------------------------------------------------------------------------------+----------------------------------------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-----------------------+----------+----+---+----+------------+------------+
+    |     Variable Name     | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-----------------------+----------+----+---+----+------------+------------+
+    |add_ln7_1_fu_1020_p2   |         +|   0|  0|  14|           6|           1|
+    |add_ln7_2_fu_1090_p2   |         +|   0|  0|  14|           6|           1|
+    |add_ln7_3_fu_1078_p2   |         +|   0|  0|  12|          12|           7|
+    |add_ln7_fu_1008_p2     |         +|   0|  0|  12|          12|           7|
+    |icmp_ln7_1_fu_1084_p2  |      icmp|   0|  0|  14|           6|           7|
+    |icmp_ln7_fu_1014_p2    |      icmp|   0|  0|  14|           6|           7|
+    |ap_block_state1        |        or|   0|  0|   2|           1|           1|
+    |res_we0                |        or|   0|  0|   2|           1|           1|
+    +-----------------------+----------+----+---+----+------------+------------+
+    |Total                  |          |   0|  0|  84|          50|          32|
+    +-----------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +------------------------------------------------------------------------------------------+-----+-----------+-----+-----------+
+    |                                           Name                                           | LUT | Input Size| Bits| Total Bits|
+    +------------------------------------------------------------------------------------------+-----+-----------+-----+-----------+
+    |a3_address0                                                                               |   14|          3|   12|         36|
+    |a3_ce0                                                                                    |   14|          3|    1|          3|
+    |a3_we0                                                                                    |    9|          2|    1|          2|
+    |ap_NS_fsm                                                                                 |  151|         34|    1|         34|
+    |ap_done                                                                                   |    9|          2|    1|          2|
+    |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a1_1_address0                                   |   14|          3|   12|         36|
+    |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a1_1_ce0                                        |   14|          3|    1|          3|
+    |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a1_1_we0                                        |    9|          2|    1|          2|
+    |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a1_address0                                     |   14|          3|   12|         36|
+    |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a1_ce0                                          |   14|          3|    1|          3|
+    |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a1_we0                                          |    9|          2|    1|          2|
+    |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a2_2_address0                                   |   14|          3|   12|         36|
+    |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a2_2_ce0                                        |   14|          3|    1|          3|
+    |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a2_2_we0                                        |    9|          2|    1|          2|
+    |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a2_address0                                     |   14|          3|   12|         36|
+    |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a2_ce0                                          |   14|          3|    1|          3|
+    |cnn_top_ap_fixed_16_5_4_0_0_const_338_int_a2_we0                                          |    9|          2|    1|          2|
+    |gmem_0_ARADDR                                                                             |   14|          3|   64|        192|
+    |gmem_0_ARLEN                                                                              |   14|          3|   32|         96|
+    |gmem_0_ARVALID                                                                            |   14|          3|    1|          3|
+    |gmem_0_RREADY                                                                             |    9|          2|    1|          2|
+    |gmem_blk_n_AR                                                                             |    9|          2|    1|          2|
+    |o_1_fu_344                                                                                |    9|          2|    6|         12|
+    |o_2_fu_488                                                                                |    9|          2|    6|         12|
+    |out_address0                                                                              |   14|          3|    3|          9|
+    |out_ce0                                                                                   |   14|          3|    1|          3|
+    |out_we0                                                                                   |    9|          2|    1|          2|
+    |p1_address0                                                                               |   14|          3|   12|         36|
+    |p1_ce0                                                                                    |   14|          3|    1|          3|
+    |p1_we0                                                                                    |    9|          2|    1|          2|
+    |p2_address0                                                                               |   14|          3|   12|         36|
+    |p2_ce0                                                                                    |   14|          3|    1|          3|
+    |p2_we0                                                                                    |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_0_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_0_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_0_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_1_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_1_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_1_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_2_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_2_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_2_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_3_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_3_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_3_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_4_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_4_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_0_4_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_0_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_0_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_0_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_1_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_1_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_1_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_2_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_2_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_2_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_3_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_3_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_3_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_4_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_4_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_1_4_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_0_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_0_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_0_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_1_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_1_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_1_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_2_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_2_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_2_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_3_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_3_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_3_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_4_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_4_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_2_4_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_0_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_0_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_0_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_1_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_1_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_1_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_2_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_2_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_2_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_3_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_3_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_3_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_4_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_4_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_3_4_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_0_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_0_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_0_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_1_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_1_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_1_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_2_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_2_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_2_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_3_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_3_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_3_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_4_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_4_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_4_4_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_0_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_0_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_0_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_1_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_1_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_1_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_2_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_2_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_2_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_3_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_3_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_3_we0       |    9|          2|    1|          2|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_4_address0  |   14|          3|    7|         21|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_4_ce0       |   14|          3|    1|          3|
+    |p_ZZ7cnn_topPA338_K8ap_fixedILi16ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EEPiE2xb_5_4_we0       |    9|          2|    1|          2|
+    |phi_mul174_fu_484                                                                         |    9|          2|   12|         24|
+    |phi_mul_fu_340                                                                            |    9|          2|   12|         24|
+    |res_address0                                                                              |    9|          2|    3|          6|
+    |res_address0_local                                                                        |   20|          4|    3|         12|
+    |res_ce0                                                                                   |    9|          2|    1|          2|
+    |res_d0                                                                                    |    9|          2|   32|         64|
+    |res_d0_local                                                                              |   14|          3|   32|         96|
+    |res_we0                                                                                   |    9|          2|    1|          2|
+    +------------------------------------------------------------------------------------------+-----+-----------+-----+-----------+
+    |Total                                                                                     | 1732|        376|  582|       1666|
+    +------------------------------------------------------------------------------------------+-----+-----------+-----+-----------+
+
+    * Register: 
+    +------------------------------------------------------------------------------------------+----+----+-----+-----------+
+    |                                           Name                                           | FF | LUT| Bits| Const Bits|
+    +------------------------------------------------------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                                                                 |  33|   0|   33|          0|
+    |ap_done_reg                                                                               |   1|   0|    1|          0|
+    |best_reg_1658                                                                             |  16|   0|   16|          0|
+    |grp_cnn_top_Pipeline_VITIS_LOOP_22_1_VITIS_LOOP_23_21_fu_784_ap_start_reg                 |   1|   0|    1|          0|
+    |grp_cnn_top_Pipeline_VITIS_LOOP_22_1_VITIS_LOOP_23_2_fu_774_ap_start_reg                  |   1|   0|    1|          0|
+    |grp_cnn_top_Pipeline_VITIS_LOOP_38_1_VITIS_LOOP_39_2_fu_577_ap_start_reg                  |   1|   0|    1|          0|
+    |grp_cnn_top_Pipeline_VITIS_LOOP_51_3_VITIS_LOOP_53_4_fu_809_ap_start_reg                  |   1|   0|    1|          0|
+    |grp_cnn_top_Pipeline_VITIS_LOOP_59_5_fu_860_ap_start_reg                                  |   1|   0|    1|          0|
+    |grp_cnn_top_Pipeline_VITIS_LOOP_67_7_fu_963_ap_start_reg                                  |   1|   0|    1|          0|
+    |grp_cnn_top_Pipeline_VITIS_LOOP_7_1_VITIS_LOOP_8_2_fu_644_ap_start_reg                    |   1|   0|    1|          0|
+    |grp_cnn_top_Pipeline_VITIS_LOOP_8_2_VITIS_LOOP_10_3_VITIS_LOOP_11_42_fu_847_ap_start_reg  |   1|   0|    1|          0|
+    |grp_cnn_top_Pipeline_VITIS_LOOP_8_2_VITIS_LOOP_10_3_VITIS_LOOP_11_4_fu_794_ap_start_reg   |   1|   0|    1|          0|
+    |o_1_fu_344                                                                                |   6|   0|    6|          0|
+    |o_2_fu_488                                                                                |   6|   0|    6|          0|
+    |phi_mul174_fu_484                                                                         |  12|   0|   12|          0|
+    |phi_mul174_load_reg_1529                                                                  |  12|   0|   12|          0|
+    |phi_mul_fu_340                                                                            |  12|   0|   12|          0|
+    |phi_mul_load_reg_1487                                                                     |  12|   0|   12|          0|
+    |s_1_reg_1552                                                                              |  14|   0|   31|         17|
+    |s_s_reg_1524                                                                              |  15|   0|   32|         17|
+    |tmp_reg_1519                                                                              |   5|   0|    9|          4|
+    |tmp_s_reg_1547                                                                            |   5|   0|   10|          5|
+    |trunc_ln7_1_reg_1537                                                                      |   5|   0|    5|          0|
+    |trunc_ln7_reg_1495                                                                        |   5|   0|    5|          0|
+    |trunc_ln_reg_1476                                                                         |  63|   0|   63|          0|
+    +------------------------------------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                                                     | 231|   0|  274|         43|
+    +------------------------------------------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+---------------+--------------+--------------+
+|       RTL Ports       | Dir | Bits|    Protocol   | Source Object|    C Type    |
++-----------------------+-----+-----+---------------+--------------+--------------+
+|s_axi_control_AWVALID  |   in|    1|          s_axi|       control|         array|
+|s_axi_control_AWREADY  |  out|    1|          s_axi|       control|         array|
+|s_axi_control_AWADDR   |   in|    6|          s_axi|       control|         array|
+|s_axi_control_WVALID   |   in|    1|          s_axi|       control|         array|
+|s_axi_control_WREADY   |  out|    1|          s_axi|       control|         array|
+|s_axi_control_WDATA    |   in|   32|          s_axi|       control|         array|
+|s_axi_control_WSTRB    |   in|    4|          s_axi|       control|         array|
+|s_axi_control_ARVALID  |   in|    1|          s_axi|       control|         array|
+|s_axi_control_ARREADY  |  out|    1|          s_axi|       control|         array|
+|s_axi_control_ARADDR   |   in|    6|          s_axi|       control|         array|
+|s_axi_control_RVALID   |  out|    1|          s_axi|       control|         array|
+|s_axi_control_RREADY   |   in|    1|          s_axi|       control|         array|
+|s_axi_control_RDATA    |  out|   32|          s_axi|       control|         array|
+|s_axi_control_RRESP    |  out|    2|          s_axi|       control|         array|
+|s_axi_control_BVALID   |  out|    1|          s_axi|       control|         array|
+|s_axi_control_BREADY   |   in|    1|          s_axi|       control|         array|
+|s_axi_control_BRESP    |  out|    2|          s_axi|       control|         array|
+|ap_clk                 |   in|    1|  ap_ctrl_chain|       cnn_top|  return value|
+|ap_rst_n               |   in|    1|  ap_ctrl_chain|       cnn_top|  return value|
+|interrupt              |  out|    1|  ap_ctrl_chain|       cnn_top|  return value|
+|m_axi_gmem_AWVALID     |  out|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_AWREADY     |   in|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_AWADDR      |  out|   64|          m_axi|          gmem|       pointer|
+|m_axi_gmem_AWID        |  out|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_AWLEN       |  out|    8|          m_axi|          gmem|       pointer|
+|m_axi_gmem_AWSIZE      |  out|    3|          m_axi|          gmem|       pointer|
+|m_axi_gmem_AWBURST     |  out|    2|          m_axi|          gmem|       pointer|
+|m_axi_gmem_AWLOCK      |  out|    2|          m_axi|          gmem|       pointer|
+|m_axi_gmem_AWCACHE     |  out|    4|          m_axi|          gmem|       pointer|
+|m_axi_gmem_AWPROT      |  out|    3|          m_axi|          gmem|       pointer|
+|m_axi_gmem_AWQOS       |  out|    4|          m_axi|          gmem|       pointer|
+|m_axi_gmem_AWREGION    |  out|    4|          m_axi|          gmem|       pointer|
+|m_axi_gmem_AWUSER      |  out|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_WVALID      |  out|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_WREADY      |   in|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_WDATA       |  out|   32|          m_axi|          gmem|       pointer|
+|m_axi_gmem_WSTRB       |  out|    4|          m_axi|          gmem|       pointer|
+|m_axi_gmem_WLAST       |  out|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_WID         |  out|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_WUSER       |  out|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_ARVALID     |  out|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_ARREADY     |   in|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_ARADDR      |  out|   64|          m_axi|          gmem|       pointer|
+|m_axi_gmem_ARID        |  out|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_ARLEN       |  out|    8|          m_axi|          gmem|       pointer|
+|m_axi_gmem_ARSIZE      |  out|    3|          m_axi|          gmem|       pointer|
+|m_axi_gmem_ARBURST     |  out|    2|          m_axi|          gmem|       pointer|
+|m_axi_gmem_ARLOCK      |  out|    2|          m_axi|          gmem|       pointer|
+|m_axi_gmem_ARCACHE     |  out|    4|          m_axi|          gmem|       pointer|
+|m_axi_gmem_ARPROT      |  out|    3|          m_axi|          gmem|       pointer|
+|m_axi_gmem_ARQOS       |  out|    4|          m_axi|          gmem|       pointer|
+|m_axi_gmem_ARREGION    |  out|    4|          m_axi|          gmem|       pointer|
+|m_axi_gmem_ARUSER      |  out|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_RVALID      |   in|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_RREADY      |  out|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_RDATA       |   in|   32|          m_axi|          gmem|       pointer|
+|m_axi_gmem_RLAST       |   in|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_RID         |   in|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_RUSER       |   in|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_RRESP       |   in|    2|          m_axi|          gmem|       pointer|
+|m_axi_gmem_BVALID      |   in|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_BREADY      |  out|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_BRESP       |   in|    2|          m_axi|          gmem|       pointer|
+|m_axi_gmem_BID         |   in|    1|          m_axi|          gmem|       pointer|
+|m_axi_gmem_BUSER       |   in|    1|          m_axi|          gmem|       pointer|
++-----------------------+-----+-----+---------------+--------------+--------------+
+

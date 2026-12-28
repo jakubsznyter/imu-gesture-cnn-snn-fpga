@@ -1,0 +1,24 @@
+fs = 104.0 Hz, fc = 10.0 Hz
+FIR: 31 taps, Hamming, Q1.15, delay 15 samples = 144.2 ms, sum of coefficients = 32768 (= 2^15)
+IIR: Butterworth order 4 = 2 biquads, Q2.14
+  section 0: b = [951, 1902, 951]  a1,a2 = [-17686, 5106]
+  section 1: b = [1191, 2383, 1191]  a1,a2 = [-22152, 10533]
+
+IIR stability (poles of the quantised filter, must be < 1):
+  section 0: |p| = [0.55825, 0.55825]
+  section 1: |p| = [0.8018, 0.8018]
+
+          gain@2Hz  gain@10Hz  gain@20Hz  gain@30Hz   delay@2Hz
+FIR float    -0.01     -6.07     -78.3     -67.6    144.2 ms
+FIR fixed    -0.01     -6.07     -73.2     -71.0    144.2 ms
+IIR float    -0.00     -3.02     -27.6     -49.0     41.1 ms
+IIR fixed     0.00     -3.02     -27.6     -49.0     41.1 ms
+
+Fixed vs float on 200 recordings x 6 channels (436800 samples):
+  FIR error [LSB]: max |e| = 1.54, RMS = 0.292
+  IIR error [LSB]: max |e| = 3.58, RMS = 0.872
+  (1 LSB = 0.122 mg accel / 8.75 mdps gyro; sensor noise at rest ~ tens of LSB)
+
+Accumulator range (overflow check):
+  FIR: max seen 5.066e+08 = 2^28.9, worst case 32768*sum|b| = 1.386e+09 = 2^30.4 -> needs 32 bit signed
+  IIR: max seen 2.542e+08 = 2^27.9 -> 32-bit accumulator is enough

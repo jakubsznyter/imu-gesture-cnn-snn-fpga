@@ -1,0 +1,149 @@
+
+# live_gesture: IMU 104 Hz, filter FIR in PL, models CNN + SNN on FPGA
+# WHO_AM_I = 0x6C (expected 0x6c)
+# BRAM: 00=00000000 04=00000000 08=80000000 0C=0000006C 10=000001A7 14=FFFFFE25 18=FFFFE0B2 1C=0000003E 20=0000003A 24=FFFFFFF7
+# first measure: 429 -475 -8013 60 59 -4
+# output: G,gesture_nr,time_ms,model,filter,class,inference_us (3 windows)
+# draw a gesture (start/end at rest); keys: 't' = raw/FIR/IIR trace of next gesture, 'w' = live view, 's' = stats, '1' = evaluation CNN, '2' = evaluation SNN, 'e' = evaluation both (50 gestures), 'i' = idle test (60 s)
+# EVAL start (CNN): 50 gestures (10 per class, random order)
+# EVAL 1/50: draw STROKE
+# trigger,1,6192
+G,1,6192,CNN,FIR,STROKE,26374
+# timing [us]: filter 115, normalize 478, windows+flush 358, CNN 26374, SNN 0, total 27344
+E,1,STROKE,CNN STROKE,ok
+# EVAL 2/50: draw STROKE
+# trigger,2,10948
+G,2,10948,CNN,FIR,STROKE,26374
+# timing [us]: filter 107, normalize 474, windows+flush 358, CNN 26374, SNN 0, total 27331
+E,2,STROKE,CNN STROKE,ok
+# EVAL 3/50: draw CIRCLE
+# trigger,3,15636
+G,3,15636,CNN,FIR,CIRCLE,26374
+# timing [us]: filter 107, normalize 473, windows+flush 358, CNN 26374, SNN 0, total 27330
+E,3,CIRCLE,CNN CIRCLE,ok
+# EVAL 4/50: draw TRIANGLE
+# trigger,4,20960
+G,4,20960,CNN,FIR,SQUARE,26374
+# timing [us]: filter 106, normalize 473, windows+flush 357, CNN 26374, SNN 0, total 27330
+E,4,TRIANGLE,CNN SQUARE,WRONG
+# EVAL 5/50: draw IDLE (no gesture, small hand movement as when recording)
+# trigger,5,26399
+G,5,26399,CNN,FIR,IDLE,26374
+# timing [us]: filter 107, normalize 473, windows+flush 357, CNN 26374, SNN 0, total 27330
+E,5,IDLE,CNN IDLE,ok
+# EVAL 6/50: draw STROKE
+# trigger,6,30971
+G,6,30971,CNN,FIR,STROKE,26374
+# timing [us]: filter 107, normalize 473, windows+flush 358, CNN 26374, SNN 0, total 27330
+E,6,STROKE,CNN STROKE,ok
+# EVAL 7/50: draw TRIANGLE
+# trigger,7,40198
+G,7,40198,CNN,FIR,TRIANGLE,26374
+# timing [us]: filter 107, normalize 472, windows+flush 358, CNN 26374, SNN 0, total 27329
+E,7,TRIANGLE,CNN TRIANGLE,ok
+# EVAL 8/50: draw STROKE
+# trigger,8,44724
+G,8,44724,CNN,FIR,STROKE,26374
+# timing [us]: filter 107, normalize 473, windows+flush 358, CNN 26374, SNN 0, total 27330
+E,8,STROKE,CNN STROKE,ok
+# EVAL 9/50: draw STROKE
+# trigger,9,50999
+G,9,50999,CNN,FIR,STROKE,26374
+# timing [us]: filter 106, normalize 473, windows+flush 357, CNN 26374, SNN 0, total 27330
+E,9,STROKE,CNN STROKE,ok
+# EVAL 10/50: draw CIRCLE
+# trigger,10,55024
+G,10,55024,CNN,FIR,CIRCLE,26374
+# timing [us]: filter 107, normalize 474, windows+flush 357, CNN 26374, SNN 0, total 27331
+E,10,CIRCLE,CNN CIRCLE,ok
+# EVAL 11/50: draw TRIANGLE
+# trigger,11,59953
+G,11,59953,CNN,FIR,SQUARE,26374
+# timing [us]: filter 107, normalize 472, windows+flush 358, CNN 26374, SNN 0, total 27330
+E,11,TRIANGLE,CNN SQUARE,WRONG
+# EVAL 12/50: draw SQUARE
+# trigger,12,64383
+G,12,64383,CNN,FIR,SQUARE,26374
+# timing [us]: filter 106, normalize 474, windows+flush 358, CNN 26374, SNN 0, total 27331
+E,12,SQUARE,CNN SQUARE,ok
+# EVAL 13/50: draw TRIANGLE
+# trigger,13,69533
+G,13,69533,CNN,FIR,SQUARE,26374
+# timing [us]: filter 107, normalize 473, windows+flush 357, CNN 26374, SNN 0, total 27330
+E,13,TRIANGLE,CNN SQUARE,WRONG
+# EVAL 14/50: draw SQUARE
+# trigger,14,74357
+G,14,74357,CNN,FIR,SQUARE,26374
+# timing [us]: filter 107, normalize 473, windows+flush 357, CNN 26374, SNN 0, total 27330
+E,14,SQUARE,CNN SQUARE,ok
+# EVAL 15/50: draw STROKE
+# trigger,15,79036
+G,15,79036,CNN,FIR,STROKE,26374
+# timing [us]: filter 107, normalize 473, windows+flush 357, CNN 26374, SNN 0, total 27330
+E,15,STROKE,CNN STROKE,ok
+# EVAL 16/50: draw CIRCLE
+# trigger,16,83600
+G,16,83600,CNN,FIR,CIRCLE,26374
+# timing [us]: filter 107, normalize 473, windows+flush 357, CNN 26374, SNN 0, total 27330
+E,16,CIRCLE,CNN CIRCLE,ok
+# EVAL 17/50: draw TRIANGLE
+# trigger,17,88991
+G,17,88991,CNN,FIR,SQUARE,26374
+# timing [us]: filter 107, normalize 474, windows+flush 357, CNN 26374, SNN 0, total 27331
+E,17,TRIANGLE,CNN SQUARE,WRONG
+# EVAL 18/50: draw SQUARE
+# trigger,18,93228
+G,18,93228,CNN,FIR,IDLE,26374
+# timing [us]: filter 107, normalize 474, windows+flush 358, CNN 26374, SNN 0, total 27331
+E,18,SQUARE,CNN IDLE,WRONG
+# EVAL 19/50: draw IDLE (no gesture, small hand movement as when recording)
+# trigger,19,98283
+G,19,98283,CNN,FIR,STROKE,26374
+# timing [us]: filter 107, normalize 473, windows+flush 355, CNN 26374, SNN 0, total 27328
+E,19,IDLE,CNN STROKE,WRONG
+# EVAL 20/50: draw STROKE
+# trigger,20,116654
+G,20,116654,CNN,FIR,SQUARE,26374
+# timing [us]: filter 107, normalize 472, windows+flush 355, CNN 26374, SNN 0, total 27328
+E,20,STROKE,CNN SQUARE,WRONG
+# EVAL 21/50: draw SQUARE
+# trigger,21,121747
+G,21,121747,CNN,FIR,SQUARE,26374
+# timing [us]: filter 107, normalize 473, windows+flush 356, CNN 26374, SNN 0, total 27328
+E,21,SQUARE,CNN SQUARE,ok
+# EVAL 22/50: draw IDLE (no gesture, small hand movement as when recording)
+# trigger,22,126071
+G,22,126071,CNN,FIR,SQUARE,26374
+# timing [us]: filter 107, normalize 473, windows+flush 353, CNN 26374, SNN 0, total 27326
+E,22,IDLE,CNN SQUARE,WRONG
+# EVAL 23/50: draw TRIANGLE
+# trigger,23,130904
+G,23,130904,CNN,FIR,TRIANGLE,26374
+# timing [us]: filter 107, normalize 473, windows+flush 353, CNN 26374, SNN 0, total 27327
+E,23,TRIANGLE,CNN TRIANGLE,ok
+# EVAL 24/50: draw IDLE (no gesture, small hand movement as when recording)
+# trigger,24,135718
+G,24,135718,CNN,FIR,IDLE,26374
+# timing [us]: filter 107, normalize 472, windows+flush 356, CNN 26374, SNN 0, total 27328
+E,24,IDLE,CNN IDLE,ok
+# EVAL 25/50: draw CIRCLE
+# trigger,25,140214
+G,25,140214,CNN,FIR,CIRCLE,26374
+# timing [us]: filter 107, normalize 472, windows+flush 356, CNN 26374, SNN 0, total 27327
+E,25,CIRCLE,CNN CIRCLE,ok
+# EVAL 26/50: draw TRIANGLE
+# trigger,26,144711
+G,26,144711,CNN,FIR,SQUARE,26374
+# timing [us]: filter 107, normalize 472, windows+flush 356, CNN 26374, SNN 0, total 27328
+E,26,TRIANGLE,CNN SQUARE,WRONG
+# EVAL 27/50: draw TRIANGLE
+# trigger,27,149121
+G,27,149121,CNN,FIR,TRIANGLE,26374
+# timing [us]: filter 107, normalize 473, windows+flush 353, CNN 26374, SNN 0, total 27326
+E,27,TRIANGLE,CNN TRIANGLE,ok
+# EVAL 28/50: draw TRIANGLE
+# trigger,28,153147
+G,28,153147,CNN,FIR,STROKE,26374
+# timing [us]: filter 107, normalize 472, windows+flush 353, CNN 26374, SNN 0, total 27326
+E,28,TRIANGLE,CNN STROKE,WRONG
+# EVAL 29/50: draw STROKE

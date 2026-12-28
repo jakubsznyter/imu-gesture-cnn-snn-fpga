@@ -1,0 +1,72 @@
+
+# dfx_gesture: IMU 104 Hz, filter FIR in PL, CNN <-> SNN by DFX
+# dfx init: ok, active CNN, partial CNN 2506316 B, SNN 2506316 B
+# WHO_AM_I = 0x6C (expected 0x6c)
+# BRAM: 00=00000000 04=00000000 08=80000000 0C=0000006C 10=00000280 14=00001ED2 18=FFFFF7F6 1C=0000007C 20=0000001C 24=00000018
+# first measure: 620 7867 -2036 165 -33 25
+# output: G,gesture_nr,time_ms,model,filter,class,inference_us (3 windows)
+# replay,CNN,120/120,120/120,111/120,8791
+# >>> replay CNN: 120/120 test windows bit-exact, 111/120 correct class, 8791 us per window
+# draw a gesture (start/end at rest); keys: 'c' CNN, 'n' SNN, 'p' replay test, 'd' demo CNN->SNN->CNN,
+#   't' = raw/FIR/IIR trace of next gesture, 'w' = live view, 's' = stats
+# stats: 889 samples, 0 timeouts, 0 missed sample slots, 0 gaps inside fragments, PL filter on, active CNN, 0 switches, 0 slots lost in switches
+# stats: 1150 samples, 0 timeouts, 0 missed sample slots, 0 gaps inside fragments, PL filter on, active CNN, 0 switches, 0 slots lost in switches
+# stats: 1377 samples, 0 timeouts, 0 missed sample slots, 0 gaps inside fragments, PL filter on, active CNN, 0 switches, 0 slots lost in switches
+# dfx: CNN already active
+# trigger,1,22942
+G,1,22942,CNN,FIR,IDLE,26375
+# timing [us]: filter 113, normalize 481, windows+flush 358, CNN 26375, total 27350
+# trigger,2,27349
+G,2,27349,CNN,FIR,STROKE,26375
+# timing [us]: filter 108, normalize 478, windows+flush 358, CNN 26375, total 27342
+# trigger,3,32688
+G,3,32688,CNN,FIR,SQUARE,26375
+# timing [us]: filter 107, normalize 477, windows+flush 358, CNN 26375, total 27339
+# trigger,4,37105
+G,4,37105,CNN,FIR,SQUARE,26377
+# timing [us]: filter 107, normalize 477, windows+flush 353, CNN 26377, total 27336
+# trigger,5,41310
+G,5,41310,CNN,FIR,STROKE,26375
+# timing [us]: filter 107, normalize 476, windows+flush 353, CNN 26375, total 27334
+# trigger,6,45361
+G,6,45361,CNN,FIR,CIRCLE,26375
+# timing [us]: filter 107, normalize 477, windows+flush 358, CNN 26375, total 27339
+# dfx,CNN,SNN,1,2,20212,5,2,20226,3,0
+# >>> DFX switch CNN -> SNN: 20.22 ms in total
+# >>>   isolate 2 us | PCAP load 20.21 ms | reset 5 us | release 2 us
+# trigger,7,52498
+G,7,52498,SNN,FIR,STROKE,2379
+# timing [us]: filter 107, normalize 478, windows+flush 358, SNN 2379, total 3344
+# trigger,8,56787
+G,8,56787,SNN,FIR,SQUARE,2379
+# timing [us]: filter 107, normalize 477, windows+flush 358, SNN 2379, total 3343
+# trigger,9,61065
+G,9,61065,SNN,FIR,SQUARE,2379
+# timing [us]: filter 107, normalize 476, windows+flush 355, SNN 2379, total 3339
+# trigger,10,65498
+G,10,65498,SNN,FIR,SQUARE,2379
+# timing [us]: filter 107, normalize 476, windows+flush 357, SNN 2379, total 3341
+# trigger,11,69979
+G,11,69979,SNN,FIR,SQUARE,2379
+# timing [us]: filter 107, normalize 477, windows+flush 353, SNN 2379, total 3338
+# trigger,12,74979
+G,12,74979,SNN,FIR,SQUARE,2379
+# timing [us]: filter 107, normalize 477, windows+flush 353, SNN 2379, total 3339
+# trigger,13,85085
+G,13,85085,SNN,FIR,STROKE,2379
+# timing [us]: filter 107, normalize 477, windows+flush 358, SNN 2379, total 3343
+# trigger,14,90287
+G,14,90287,SNN,FIR,SQUARE,2379
+# timing [us]: filter 107, normalize 478, windows+flush 355, SNN 2379, total 3342
+# trigger,15,95123
+G,15,95123,SNN,FIR,SQUARE,2379
+# timing [us]: filter 107, normalize 478, windows+flush 358, SNN 2379, total 3343
+# trigger,16,99662
+G,16,99662,SNN,FIR,SQUARE,2379
+# timing [us]: filter 107, normalize 477, windows+flush 358, SNN 2379, total 3343
+# trigger,17,103700
+G,17,103700,SNN,FIR,IDLE,2379
+# timing [us]: filter 107, normalize 477, windows+flush 357, SNN 2379, total 3342
+# trigger,18,129681
+G,18,129681,SNN,FIR,IDLE,2379
+# timing [us]: filter 107, normalize 474, windows+flush 357, SNN 2379, total 3339

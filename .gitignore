@@ -1,0 +1,27 @@
+__pycache__/
+*.o
+filters/test_filters
+filters/figures/
+hls/*/tb_cnn
+hls/*/tb_snn
+hls/*/tb_filt
+hls/ip/*/
+system/firmware/dfx_gesture/partial_images.h
+# Vivado output
+system/vivado*/*.cache/
+system/vivado*/*.gen/*
+!system/vivado*/*.gen/sources_1/
+system/vivado*/*.gen/sources_1/*
+!system/vivado*/*.gen/sources_1/bd/
+system/vivado*/*.gen/sources_1/bd/*
+!system/vivado*/*.gen/sources_1/bd/mainBlockDesign/
+system/vivado*/*.gen/sources_1/bd/mainBlockDesign/*
+!system/vivado*/*.gen/sources_1/bd/mainBlockDesign/hdl/
+system/vivado*/*.gen/sources_1/bd/mainBlockDesign/hdl/*
+!system/vivado*/*.gen/sources_1/bd/mainBlockDesign/hdl/mainBlockDesign_wrapper.vhd
+system/vivado*/*.hw/
+system/vivado*/*.ip_user_files/
+system/vivado*/*.runs/
+system/vivado*/*.sim/
+*.jou
+.Xil/

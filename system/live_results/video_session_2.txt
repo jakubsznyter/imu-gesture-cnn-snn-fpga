@@ -1,0 +1,37 @@
+# trigger,32,284615
+# EVAL start (CNN): 50 gestures (10 per class, random order)
+G,32,284615,CNN,FIR,STROKE,26374
+# timing [us]: filter 107, normalize 473, windows+flush 355, CNN 26374, SNN 0, total 27328
+# EVAL 1/50: draw TRIANGLE
+# trigger,33,293522
+G,33,293522,CNN,FIR,SQUARE,26374
+# timing [us]: filter 107, normalize 473, windows+flush 353, CNN 26374, SNN 0, total 27326
+E,1,TRIANGLE,CNN SQUARE,WRONG
+# EVAL 2/50: draw SQUARE
+# trigger,34,298279
+G,34,298279,CNN,FIR,SQUARE,26374
+# timing [us]: filter 107, normalize 473, windows+flush 356, CNN 26374, SNN 0, total 27328
+E,2,SQUARE,CNN SQUARE,ok
+# EVAL 3/50: draw SQUARE
+# trigger,35,302775
+G,35,302775,CNN,FIR,SQUARE,26374
+# timing [us]: filter 107, normalize 473, windows+flush 355, CNN 26374, SNN 0, total 27328
+E,3,SQUARE,CNN SQUARE,ok
+# EVAL 4/50: draw SQUARE
+# trigger,36,307637
+G,36,307637,CNN,FIR,SQUARE,26374
+# timing [us]: filter 107, normalize 475, windows+flush 353, CNN 26374, SNN 0, total 27328
+E,4,SQUARE,CNN SQUARE,ok
+# EVAL 5/50: draw STROKE
+# trigger,37,312941
+G,37,312941,CNN,FIR,STROKE,26374
+# timing [us]: filter 107, normalize 472, windows+flush 356, CNN 26374, SNN 0, total 27327
+E,5,STROKE,CNN STROKE,ok
+# EVAL 6/50: draw STROKE
+
+# live_gesture: IMU 104 Hz, filter FIR in PL, models CNN + SNN on FPGA
+# WHO_AM_I = 0x6C (expected 0x6c)
+# BRAM: 00=00000000 04=00000000 08=80000000 0C=0000006C 10=00000185 14=FFFFFDBA 18=FFFFE0B5 1C=00000041 20=00000037 24=FFFFFFFB
+# first measure: 389 -575 -8014 63 56 -3
+# output: G,gesture_nr,time_ms,model,filter,class,inference_us (3 windows)
+# draw a gesture (start/end at rest); keys: 't' = raw/FIR/IIR trace of next gesture, 'w' = live view, 's' = stats, '1' = evaluation CNN, '2' = evaluation SNN, 'e' = evaluation both (50 gestures), 'i' = idle test (60 s)
